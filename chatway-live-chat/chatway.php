@@ -4,7 +4,7 @@
  * Contributors:      chatway, galdub, tomeraharon
  * Description:       Chatway is a live chat app. Use Chatway to chat with your website's visitors.
  * Version:           1.5.2
- * Tested up to:      7.0
+ * Tested up to:      7.1
  * Author:            Chatway Live Chat
  * Author URI:        https://chatway.app/
  * License:           GPL v3 or later
