@@ -93,7 +93,7 @@ class ChatwayApi
                 wp_send_json($this->response);
                 exit;
             }
-            if(in_array($chatway_action, ['products', 'categories', 'orders', 'coupons', 'get_order'])) {
+            if(in_array($chatway_action, ['products', 'categories', 'orders', 'coupons', 'get_order', 'orders_since'])) {
                 if(!\Chatway::is_woocomerce_active()) {
                     $this->response['message'] = esc_html__('WooCommerce is not active', 'chatway');
                     wp_send_json($this->response);
@@ -109,6 +109,8 @@ class ChatwayApi
                     $this->fetch_coupons();
                 } else if($chatway_action == 'get_order') {
                     $this->fetch_order();
+                } else if($chatway_action == 'orders_since') {
+                    $this->fetch_orders_from_date();
                 }
                 $this->response['status']  = 0;
                 $this->response['message'] = esc_html__('Invalid request', 'chatway');
@@ -613,6 +615,162 @@ class ChatwayApi
             wp_send_json($this->response);
             exit;
         }
+    }
+
+    /**
+     * Fetch orders modified at or after a given UTC unix timestamp (chatway_action=orders_since).
+     *
+     * Only orders belonging to registered customers that have a `chatway_status_*`
+     * user meta are returned. Guest orders, `checkout-draft` and `trash` are skipped.
+     * Results are sorted by modified date (GMT), then id, ascending.
+     *
+     * @return void Outputs a JSON response.
+     */
+    private function fetch_orders_from_date()
+    {
+        global $wpdb;
+
+        $since = trim((string)filter_input(INPUT_GET, 'since'));
+        if($since === '' || !ctype_digit($since)) {
+            $this->response['status'] = 0;
+            $this->response['message'] = esc_html__('Valid since timestamp is required', 'chatway');
+            wp_send_json($this->response);
+        }
+        $since_gmt = gmdate('Y-m-d H:i:s', (int)$since);
+
+        $page     = absint(filter_input(INPUT_GET, 'page'));
+        $per_page = absint(filter_input(INPUT_GET, 'per_page'));
+        $status   = sanitize_text_field((string)filter_input(INPUT_GET, 'status'));
+        $page     = $page < 1 ? 1 : $page;
+        $per_page = $per_page < 1 ? 100 : min($per_page, 200);
+        $offset   = ($page - 1) * $per_page;
+
+        $server_time = time();
+
+        $meta_like = $wpdb->esc_like('chatway_status_') . '%';
+        $customers_sql = "SELECT DISTINCT um.user_id FROM {$wpdb->usermeta} um WHERE um.meta_key LIKE %s";
+
+        // Optional status filter: raw slug(s) like "completed" or "completed,refunded".
+        // Stored statuses carry a "wc-" prefix, so match both forms.
+        $status_sql = '';
+        if(!empty($status)) {
+            $status_values = [];
+            foreach (explode(',', $status) as $status_slug) {
+                $status_slug = sanitize_key($status_slug);
+                if(strpos($status_slug, 'wc-') === 0) {
+                    $status_slug = substr($status_slug, 3);
+                }
+                if($status_slug === '' || in_array($status_slug, ['checkout-draft', 'trash', 'auto-draft'], true)) {
+                    continue;
+                }
+                $status_values[] = 'wc-' . $status_slug;
+                $status_values[] = $status_slug;
+            }
+            if(empty($status_values)) {
+                $this->response['status'] = 0;
+                $this->response['message'] = esc_html__('Invalid status', 'chatway');
+                wp_send_json($this->response);
+            }
+            $status_sql = implode(', ', array_fill(0, count($status_values), '%s'));
+        }
+
+        $is_hpos = class_exists('\Automattic\WooCommerce\Utilities\OrderUtil')
+            && \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled();
+
+        if($is_hpos) {
+            $orders_table = $wpdb->prefix . 'wc_orders';
+            $where_sql = $wpdb->prepare(
+                "FROM {$orders_table} o
+                WHERE o.type = 'shop_order'
+                AND o.status NOT IN ('wc-checkout-draft', 'checkout-draft', 'trash', 'auto-draft')
+                AND o.customer_id > 0
+                AND o.customer_id IN ({$customers_sql})
+                AND o.date_updated_gmt >= %s",
+                $meta_like,
+                $since_gmt
+            );
+            if($status_sql !== '') {
+                $where_sql .= $wpdb->prepare(" AND o.status IN ({$status_sql})", $status_values);
+            }
+            $total    = (int)$wpdb->get_var("SELECT COUNT(o.id) {$where_sql}");
+            $order_ids = $wpdb->get_col(
+                "SELECT o.id {$where_sql} ORDER BY o.date_updated_gmt ASC, o.id ASC LIMIT " . (int)$per_page . " OFFSET " . (int)$offset
+            );
+        } else {
+            $where_sql = $wpdb->prepare(
+                "FROM {$wpdb->posts} p
+                INNER JOIN {$wpdb->postmeta} pm ON pm.post_id = p.ID AND pm.meta_key = '_customer_user'
+                WHERE p.post_type = 'shop_order'
+                AND p.post_status NOT IN ('wc-checkout-draft', 'checkout-draft', 'trash', 'auto-draft')
+                AND CAST(pm.meta_value AS UNSIGNED) > 0
+                AND CAST(pm.meta_value AS UNSIGNED) IN ({$customers_sql})
+                AND p.post_modified_gmt >= %s",
+                $meta_like,
+                $since_gmt
+            );
+            if($status_sql !== '') {
+                $where_sql .= $wpdb->prepare(" AND p.post_status IN ({$status_sql})", $status_values);
+            }
+            $total    = (int)$wpdb->get_var("SELECT COUNT(p.ID) {$where_sql}");
+            $order_ids = $wpdb->get_col(
+                "SELECT p.ID {$where_sql} ORDER BY p.post_modified_gmt ASC, p.ID ASC LIMIT " . (int)$per_page . " OFFSET " . (int)$offset
+            );
+        }
+
+        $orders = [];
+        foreach ((array)$order_ids as $order_id) {
+            $record = wc_get_order((int)$order_id);
+            if(empty($record) || !is_a($record, 'WC_Order')) {
+                continue;
+            }
+            if($record->get_status() == 'checkout-draft' || $record->get_status() == 'trash') {
+                continue;
+            }
+
+            $date_created  = $record->get_date_created();
+            $date_paid     = $record->get_date_paid();
+            $date_modified = $record->get_date_modified();
+
+            $order = [
+                'id'                 => $record->get_id(),
+                'customer_id'        => (int)$record->get_customer_id(),
+                'status'             => $record->get_status(),
+                'payment_status'     => in_array($record->get_payment_method(), array('cod', 'bacs', 'cheque')) ? ($record->get_status() === 'completed' ? 'Paid' : 'Unpaid') : ($record->is_paid() ? 'Paid' : 'Unpaid'),
+                'currency'           => $record->get_currency(),
+                'total'              => (float)$record->get_total() - (float)$record->get_total_refunded(),
+                'refund'             => (float)$record->get_total_refunded(),
+                'date_created_gmt'   => $date_created ? gmdate('Y-m-d H:i:s', $date_created->getTimestamp()) : null,
+                'date_paid_gmt'      => $date_paid ? gmdate('Y-m-d H:i:s', $date_paid->getTimestamp()) : null,
+                'date_modified_gmt'  => $date_modified ? gmdate('Y-m-d H:i:s', $date_modified->getTimestamp()) : null,
+                'billing_email'      => $record->get_billing_email(),
+                'billing_first_name' => $record->get_billing_first_name(),
+                'billing_last_name'  => $record->get_billing_last_name(),
+                'items'              => [],
+            ];
+
+            foreach ($record->get_items() as $item) {
+                $order['items'][] = [
+                    'product_id' => $item->get_product_id(),
+                    'name'       => $item->get_name(),
+                    'quantity'   => (float)$item->get_quantity(),
+                    'total'      => (float)$item->get_total(),
+                ];
+            }
+
+            $orders[] = $order;
+        }
+
+        $this->response['status'] = 1;
+        $this->response['records'] = [
+            'orders'      => $orders,
+            'page'        => $page,
+            'per_page'    => $per_page,
+            'records'     => $total,
+            'total_pages' => (int)ceil($total / $per_page),
+            'server_time' => $server_time,
+        ];
+        $this->response['message'] = esc_html__('Orders fetched successfully', 'chatway');
+        wp_send_json($this->response);
     }
 
     /**

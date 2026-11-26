@@ -3,8 +3,8 @@
  * Plugin Name:       Chatway Live Chat
  * Contributors:      chatway, galdub, tomeraharon
  * Description:       Chatway is a live chat app. Use Chatway to chat with your website's visitors.
- * Version:           1.5.2
- * Tested up to:      7.1
+ * Version:           1.5.3
+ * Tested up to:      7.2
  * Author:            Chatway Live Chat
  * Author URI:        https://chatway.app/
  * License:           GPL v3 or later
@@ -29,7 +29,7 @@ class Chatway {
      * 4. readme.txt Stable tag
      */ 
     public static function version() {
-        return '1.5.2';
+        return '1.5.3';
     }
 
     /**

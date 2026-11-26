@@ -2,33 +2,38 @@ Chatway Live Chat - AI Chatbot, Customer Support, FAQ & Helpdesk Customer Servic
 Contributors: chatway, galdub, tomeraharon
 Tags: live chat, chat, chatbot, WhatsApp, customer support
 Requires at least: 4.7
-Tested up to: 7.1
-Stable tag: 1.5.2
+Tested up to: 7.2
+Stable tag: 1.5.3
 Plugin URI: https://chatway.app/
 License: GPLv3
 
-AI chatbot agent, MCP & human live chat for customer support, FAQ, chat buttons include WhatsApp with Chatway live chat. iOS & Android apps available
+AI chatbot agent, MCP & human live chat for customer support. Unified chat inbox for website live chat, WhatsApp, Facebook Messenger, Instagram, email
 
 == Description ==
 
-Live chat with your WordPress website visitors. Provide customer support using the Chatway AI chatbot and live chat app, FAQ, helpdesk, chat buttons including WhatsApp, Facebook Messenger, Instagram & more with a click to chat interface. The AI support agent chatbot picks up support tickets automatically, so human agents can focus on more complex issues.
+Chatway is a WordPress live chat, AI chatbot, and helpdesk plugin for customer support. Chat with website visitors in real time, automate replies with an AI chatbot, or connect your own AI agents including ChatGPT, Claude, Gemini, Codex, Dot, Grok, Muse, Cursor, Windsurf, Grok Bot, and custom AI agents.
 
-Chatway live chat is an AI chatbot & helpdesk live chat app for communicating better & providing live chat customer support. Customers can start a chat using the live chat button, while the AI chatbot answers questions, automates customer support, and lets your team step in when needed.
+Add FAQ, WhatsApp, Facebook Messenger, Instagram, and other chat buttons to your website. Manage customer conversations in one live chat inbox while AI support agents handle repetitive questions and human agents handle complex issues.
 
 [youtube  https://www.youtube.com/watch?v=bZdEDj5MVyo]
 
-= ✨ Chatway AI Chatbot with full human control =
-Chatway AI Chatbot helps businesses automate customer support, answer common questions, and assist website visitors 24/7. The AI chatbot learns learns from your data sources and website content, and can access WordPress and WooCommerce data such as pages, posts, products, orders, and cart information. It can reduce repetitive support work, improve response times, and help your team handle more conversations with full human control. Your team monitors AI support agent chatbot conversations, notified when needed, manage how the AI chatbot responds and ensure high customer support quality. The AI chatbot will also help with live chat sales questions instantly.
+= ✨ Chatway AI Chatbot or Connect Your Own AI Agents ChatGPT, Claude, Gemini & More =
+Automate customer support with Chatway's built-in AI chatbot or connect your own AI agents, including ChatGPT, Claude, Gemini, Grok, and custom AI agents.
+Chatway's AI chatbot learns from your website content & data sources, with access to WordPress and WooCommerce pages, posts, products, orders, and cart information. Answer customer questions 24/7, automate live chat support, and assist with sales.
+Keep full human control over AI chatbot conversations, monitor responses, receive notifications, and let your customer support team step in anytime.
+
+<a href="https://chatway.app/ai-agent-chatbot/?utm_source=wplisting" target="_blank" title="Chatway AI Agent Chatbot for Live Chat & Customer Support">Explore Chatway AI Agent Chatbot</a>
+<a href="https://chatway.app/bring-your-own-ai/?utm_source=wplisting" target="_blank" title="Bring Your Own AI Agent ChatGPT, Claude, Gemini, Grok, and custom AI agents ">Bring Your Own AI Agent</a>
 
 = 👩‍💻 Why do you need Helpdesk Live Chat for your website? =
-- Real-Time Customer Support: Live chat enables instant assistance. Live chat facilitates quick issue resolution
-- AI Chatbot Support: Add an AI chatbot to your website to answer common questions instantly, assist visitors 24/7, and reduce repetitive support requests. The AI chatbot learns from the data sources & website content, helping deliver relevant answers while your human agents monitor AI support agent chatbot conversations, step in anytime, and manage how the AI chatbot is used
-- Lead Generation: Utilize helpdesk live chat, FAQ, chat buttons (WhatsApp, Facebook Messenger, Instagram & more). Initiate conversations & answer inquiries converting interest into leads through live chat
-- Customer Feedback and Surveys: Embed helpdesk live chat pop up to gather feedback. Engage in real-time conversations & collect insights using live chat surveys
-- Sales Support: Boost WooCommerce sales by integrating live chat & FAQ for personalized customer assistance. Offer real-time customer support, enhancing the overall shopping experience
-- Technical Customer Support: Provide live chat support & FAQ for technical queries
-- Visitor Engagement and Retention: Implement helpdesk live chat & FAQ to engage website visitors
-- Live Visitors: See who's currently visiting your website and live chat with them
+- Real-Time Customer Support: Answer visitors instantly with live chat
+- AI Chatbot Support: Automate customer support 24/7 with an AI chatbot and human oversight
+- Lead Generation: Capture leads through live chat, FAQ, and WhatsApp chat buttons
+- Customer Feedback and Surveys: Collect feedback through live chat surveys
+- Sales Support: Increase WooCommerce sales with live chat and FAQ
+- Technical Customer Support: Resolve technical questions through live chat and FAQ
+- Visitor Engagement and Retention: Engage website visitors with live chat and helpdesk support
+- Live Visitors: See who's online and start a live chat
 
 = 🎉 Chatway Live Chat is a powerful live chat WordPress plugin =
 Chatway live chat is a powerful AI chatbot & helpdesk live chat popup plugin. With Chatway live chat, easily integrate AI chatbot, live chat pop up, FAQ functionality & chat buttons like WhatsApp, Instagram, and more into your website. Chatway live chat is live chat plugin that offers real-time visitor sales & customer support. 
@@ -49,6 +54,7 @@ Chatway live chat is a powerful AI chatbot & helpdesk live chat popup plugin. Wi
 - Personalize your customer's experience based on their chat history
 - Add tags and custom data to conversations. This feature enables segmentation & personalized customer support for an optimized live chat experience
 - Chat web app, Android & iOS mobile apps to manage live chat support on the go
+- Get a dedicated hosted live chat page for each chat widget. Share your direct chat link through emails, social media profiles, or QR codes, allowing customers to chat with your team or AI chatbot without visiting your website
 
 = 🪄 Use Chatway Live Chat directly from your WordPress admin panel or as a standalone app =
 Live chat with website visitors directly from the Chatway panel, use the AI chatbot to answer common questions automatically, or use Chatway inside your WordPress admin panel & provide customer support live chat.
@@ -60,15 +66,19 @@ Use Chatway live chat to support customers manually with human agents, or add an
 Stay on the free plan for basic live chat features, or upgrade to the paid plans to unlock unlimited chat history, automation, integrations, multi-seat access, and other premium features.
 <a href="https://chatway.app/pricing/?utm_source=wplisting" target="_blank" title="Chatway Live Chat pricing">Check out Chatway's Live Chat pricing ⭐</a>
 
-= ❓ Add FAQ to reduce customer support chat tickets =
-Our WordPress live chat plugin includes FAQ to reduce customer support tickets. With the FAQ feature, users can access answers within the live chat popup, addressing common questions without needing support. This customizable FAQ tool helps reduce ticket volume and improve customer satisfaction. By providing relevant information directly in the live chat popup, users resolve their issues faster, making support more efficient
+= 📋 Helpdesk Ticketing System & Ticket Center =
+Manage customer support requests with Chatway's helpdesk ticketing system. Create standalone support tickets or turn live chat, email, WhatsApp, Facebook Messenger, and Instagram conversations into tickets. Assign tickets to agents or teams, set priorities, organize tickets by category, add internal notes, and track ticket status until resolution. Manage support tickets and live chat conversations in one platform.
 
-= 📱 Live Chat Anywhere Using Our Native Mobile Apps for iOS & Android =
-Besides our web live chat app, the Chatway iOS and Android apps allow users to engage with website visitors. This mobile application offers real-time communication, enabling timely responses. Download the app now to stay connected and chat with visitors wherever you are.
+= ❓ Add FAQ to reduce customer support chat tickets =
+Our WordPress live chat plugin includes customizable FAQ functionality within the live chat popup. Help visitors find answers to common questions, reduce customer support tickets, and improve customer satisfaction.
+
+= 📱 Live Chat Mobile Apps for iOS & Android =
+Manage live chat conversations, receive notifications, and provide customer support from anywhere with Chatway's native iOS and Android apps.
+
 <a href="https://apps.apple.com/us/app/chatway-website-live-chat/id6449775006" target="_blank" title="Chatway for iOS">Download Chatway for iOS 🔗</a>
 <a href="https://play.google.com/store/apps/details?id=com.chatway.mobile" target="_blank" title="Chatway for Android">Download Chatway for Android 🔗</a>
 
-= 🛒 Deep WooCommerce integration: Access to WooCommerce Visitors' Cart & Orders data and WooCommerce Store Data =
+= 🛒 WooCommerce Live Chat & AI Chatbot Integration =
 Chatway live chat gives you access to visitor and store data directly inside the chat pop up window. Visitors can track their orders, view order details, and access their cart directly from the chat widget. Instantly view order history, including purchased items and total order value, without asking for order numbers or switching tabs. See what's in their cart, including total items and value, guide customers to checkout, recommend products & recover abandoned carts. Share clickable product links, suggest categories, and send active coupon codes, all within the chat popup.
 
 [youtube  https://www.youtube.com/watch?v=m3Tum7sMIRk]
@@ -76,14 +86,12 @@ Chatway live chat gives you access to visitor and store data directly inside the
 = 🚀 Add chat buttons like WhatsApp, Messenger & more =
 With Chatway Live Chat, add chat buttons for WhatsApp, SMS, Instagram DM, Facebook Messenger, Telegram, Line, click-to-call, Email, TikTok, WeChat, Discord, Google Maps, Waze, and even create your own custom chat buttons. For example, add a WhatsApp chat button so users can chat with you through WhatsApp or their favorite chat channel.
 
-= 💾 Canned responses saved replies for commonly asked questions =
-Enhance your customer support with canned responses saved replies to common queries. This feature allows customer support chat agents to select and send standard responses. Save time with the canned responses feature.
-
-= 👩‍💻 Invite your team as agents to Chatway live chat =
-Chatway live chat offers the option to invite teammates as agents or admins, facilitating collaborative customer live chat support. By adding agents, businesses can distribute workloads and ensure seamless customer service. Invite your team to work together effectively and provide excellent live chat customer support to website visitors using Chatway live chat.
+= 👩‍💻 Team Collaboration & Live Chat Agents =
+Chatway live chat offers the option to invite teammates as agents or admins, facilitating collaborative customer live chat support. By adding agents, businesses can distribute workloads and ensure seamless customer service. Invite your team to work together effectively and provide excellent live chat customer support to website visitors using Chatway live chat. 
+Organize customer support agents into teams and automatically route live chat conversations based on automation rules and visitor responses. Use round-robin or load-based (least busy) agent routing to distribute chats among available agents, balance workloads, and prevent agent overload.
 
 = 🎨 Customize your live chat widget =
-Create a customized live chat widget. Adjust colors, branding, and greetings to seamlessly integrate live chat, ensuring it looks perfect on your website. This personalized touch not only enhances visual appeal but also ensures a cohesive user experience, making live chat an integral and integrated part of your online presence.
+Customize your live chat widget with your own colors, branding, and greetings. Seamlessly integrate live chat into your website for a better customer experience.
 
 = ✍️ Translate your live chat widget to other languages =
 Translate the live chat widget into multiple languages. Let visitors interact in their preferred language with your click to chat widget. With a multilingual live chat, break down language barriers, providing a more user-friendly platform. Live chat becomes a versatile tool, ensuring that audiences can engage effortlessly, for a better customer support experience.
@@ -96,31 +104,27 @@ Using Chatway live chat see who's currently visiting your website, engage a live
 Connect your WhatsApp Business (connect existing WhatsApp numbers or new WhatsApp numbers), Facebook Messenger Business page & Instagram for Business to Chatway and receive any message sent through WhatsApp Business, Facebook Messenger live chat & Instagram DMs directly to Chatway live chat. Respond through Chatway live chat and manage all your WhatsApp Business, Facebook Messenger & Instagram DMs conversations in Chatway, streamlining your customer interactions and providing unified live chat.
 
 = 📧 Email integration = 
-Set up a Chatway email address and receive emails to Chatway. Forward emails from your existing email address to Chatway live chat and create live chat tickets incoming emails. Simplify your communication, allowing you to conveniently respond to incoming emails from within Chatway live chat.
+Set up a Chatway email address or forward emails from your existing email address to Chatway live chat. Manage email support tickets and respond directly from your unified live chat inbox.
 
-= 👾 Chatway MCP, API & Webhooks =
+= 👾 Connect AI Agents to Chatway and Build Custom Integrations with MCP, API & Webhooks =
 Developers can use the Chatway MCP, API & Webhooks to connect Chatway live chat, AI chatbot, contacts, conversations, and customer support workflows with their own apps, websites, CRMs, and internal tools. Use the API & MCP to build custom live chat integrations, sync chatbot and customer data, automate support processes, and extend Chatway for your business needs.
 Connect Chatway to AI agents like Claude, ChatGPT (Codex), Gemini, Muse, Grok, Cursor, Windsurf & more 🤖
-<a href="https://developers.chatway.app/" target="_blank" title="Chatway API docs">Explore Chatway API docs 🔗</a>
+
+<a href="https://developers.chatway.app/" target="_blank" title="Chatway API docs">Explore Chatway API, MCP & Webhooks docs 🔗</a>
 
 [youtube  https://www.youtube.com/watch?v=wsSTkpkpIfQ]
 
-= 🙈 Mailchimp integration with live chat contacts =
-Connect Chatway to MailChimp and sync your live chat contacts to your MailChimp audience. Send live chat contacts to MailChimp with options like double opt in and tags, so all your live chat contacts are synced.
-
 = 🤖 Smart automations & workflows =
 Create rule-based workflows that automatically respond to visitor actions & chat events. Send replies, route conversations to the right agents, assign chats, add internal notes, update contact details, and trigger follow-ups. Automations reduces repetitive work.
-
-= 🔏 Live Chat Private Notes = 
-Write notes and tag other teammates. Improve team communication & live chat real-time coordination to ensure an informed live chat customer support process.
-
-= 📂 File sharing through live chat = 
-Collaborate through live chat file-sharing between agents & website visitors. Enhance communication, ensure swift live chat issue resolution and providing a seamless experience for both agents & visitors.
 
 = 💪 Other powerful live chat features =
 - <strong>Live chat conversations</strong> - chat with your visitors
 - <strong>Unlimited websites</strong> - install Chatway live chat on your websites. Install Chatway live chat on any platform
 - <strong>Post-chat automated surveys</strong> - send surveys to site visitors after their chat ends to gather instant feedback
+- <strong>Live chat private notes</strong> - add notes and tag teammates
+- <strong>Live chat file sharing</strong> - share files with website visitors
+- <strong>Mailchimp integration</strong> - sync live chat contacts with Mailchimp
+- <strong>Canned responses & saved replies</strong> - answer customer support questions faster
 - <strong>Email and push notifications</strong> - get email and push notifications for new live chat messages. Your visitors will also be notified via email
 - <strong>Collect visitors' details</strong> - show a contact form before/after visitors send a message &  collect email, name, phone, address or any custom field
 - <strong>Email or download chat transcripts</strong> - download or email live chat transcripts
@@ -128,9 +132,10 @@ Collaborate through live chat file-sharing between agents & website visitors. En
 - <strong>Widget and agent availability</strong> - set visibility hours for your live chat widget and working hours for your agents
 - <strong>Advanced targeting options</strong> - show or hide the live chat widget on specific pages or based on the country of the visitor
 - <strong>Live chat analytics</strong> - helpdesk agents’ activities and live chat conversations insights
+- <strong>Google Analytics (GA4) & Google Ads integration</strong> - track live chat widget interactions, chat channel clicks, and first messages in GA4, and use chat events as conversions in Google Ads.
 
 = 🔗 Chatway Live Chat Demo =
-Check out the Chatway live chat widget in action. Its intuitive live chat interface ensures easy navigation. Real-time messaging features highlight the platform's effectiveness, while customizable options and robust admin controls offer versatility. The clean live chat layout enhance user experience, making it an ideal solution for businesses to boost customer engagement through live chat.
+See the Chatway live chat widget in action and explore how its intuitive live chat interface improves customer engagement.
 <a href="https://chatway.app/" target="_blank" title="Chatway for Android">Chatway Live Chat Demo website 🔗</a>.
 
 = 🔒 GDPR & data protection = 
@@ -201,6 +206,9 @@ Yes, you can connect your WhatsApp Business, Facebook Messenger page, Instagram 
 10. Manage live chat, email, Facebook Messenger, and Instagram DMs chats in one place
 
 == Changelog ==
+
+= 1.5.3 =
+Improved WooCommerce integration for more efficient order synchronization.
 
 = 1.5.2 =
 Added WooCommerce order tracking to the Chatway widget. Visitors can check their order details using their order number and email address or phone number, while logged-in customers can view their order history and share an order summary directly in the chat.
